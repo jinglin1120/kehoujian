@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>课后笺 · {{week}}</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f0f4f1;color:#213730;font:16px/1.75 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;margin:0}
+main{margin:48px auto 72px;max-width:880px;padding:48px 56px;background:white;border:1px solid #e2e8e3;border-radius:20px}
+header{border-bottom:2px solid #1c705b;padding-bottom:22px;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px}
+label{display:flex;align-items:center;gap:10px;color:#277461;font-weight:bold;letter-spacing:3px;font-size:15px}
+label:before{content:"";height:18px;width:16px;border-radius:3px 7px 2px 2px;background:#216959;border-left:4px solid #eaa558}
+h1{font-size:30px;line-height:1.35;margin:16px 0 4px;letter-spacing:1px}
+.meta,footer{font-size:14px;color:#60766c}
+section{display:grid;grid-template-columns:106px 1fr;padding:26px 0 28px;border-bottom:1px solid #dbe4de}
+h2{font-size:19px;color:#156950;margin:0;font-weight:600}
+h2 span{display:block;font:15px/1.6 "Segoe UI",sans-serif;color:#667f74}
+h3{font-size:18px;margin:0 0 12px;font-weight:600}
+small{font-size:13px;display:inline-block;border-radius:6px;background:#edf4ef;color:#397361;padding:0 7px;margin-left:5px;font-weight:normal}
+article+article{margin-top:24px;border-top:1px dashed #d7e1db;padding-top:22px}
+article{break-inside:avoid;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:54px 1fr;margin:6px 0}
+p{white-space:pre-wrap;margin:0}
+b{font-size:14px;font-weight:500;color:#63786e;line-height:2}
+.due,.due b{color:#a24923}
+.done{color:#1d735a;font-size:14px;margin-left:54px}
+.empty{text-align:center;padding:80px 0;color:#687e73}
+footer{margin-top:22px}
+@media(max-width:680px){main{margin:0;padding:28px 20px;border:0;border-radius:0}section{display:block}h2{margin-bottom:12px}h2 span{display:inline;margin-left:10px}.row{grid-template-columns:46px 1fr}}
+@page{size:A4;margin:18mm}
+@media print{body{background:white;font-size:11pt}main{margin:0;padding:0;border:0;max-width:none}section{display:block;padding:16px 0}h2{break-after:avoid;margin-bottom:12px}h2 span{display:inline;margin-left:10px}h3{break-after:avoid;font-size:13pt}footer{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><label>课后笺</label><h1>课程周记录</h1><div class="meta">{{week}}</div></div>
+<div class="meta">{{classes}} 门课程　{{count}} 条记录</div>
+</header>
+{{body}}
+<footer>仅显示已填写的内容。按 Ctrl + P 可打印或保存为 PDF。</footer>
+</main>
+</body>
+</html>

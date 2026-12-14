@@ -1,0 +1,14 @@
+[
+  {"Day":1, "First":1, "Course":"大学语文与写作", "Room":"示例楼 A101"},
+  {"Day":1, "First":3, "Course":"高等数学", "Room":"示例楼 B202"},
+  {"Day":2, "First":1, "Course":"大学英语", "Room":"示例楼 A201"},
+  {"Day":2, "First":7, "Course":"体育", "Room":"运动场"},
+  {"Day":3, "First":1, "Course":"程序设计基础", "Room":"实验室 301"},
+  {"Day":3, "First":3, "Course":"计算机网络", "Room":"示例楼 C102"},
+  {"Day":3, "First":9, "Course":"创意绘画", "Room":"画室 201"},
+  {"Day":4, "First":3, "Course":"统计学导论", "Room":"示例楼 B101"},
+  {"Day":4, "First":7, "Course":"信息检索", "Room":"图书馆 201"},
+  {"Day":5, "First":1, "Course":"经济学基础", "Room":"示例楼 A202"},
+  {"Day":5, "First":3, "Course":"摄影基础", "Room":"工作室 101"},
+  {"Day":5, "First":7, "Course":"公共演讲", "Room":"示例楼 C101"}
+]

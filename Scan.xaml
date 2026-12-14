@@ -1,0 +1,95 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="图片识别 · 课后笺" Background="#F1F5F2" Foreground="#193A33" FontSize="14" FontFamily="Microsoft YaHei UI"
+ Width="1040" Height="708" MinHeight="600" MinWidth="870" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+ TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" AllowDrop="True">
+<Grid Margin="22,0,22,0" Background="#F1F5F2">
+ <Grid.RowDefinitions><RowDefinition Height="79"/><RowDefinition Height="*"/><RowDefinition Height="72"/></Grid.RowDefinitions>
+ <Grid>
+  <StackPanel VerticalAlignment="Center">
+   <TextBlock Text="图片识别" FontSize="22" FontWeight="Bold"/>
+   <TextBlock Text="在本机提取文字，只保存你确认的内容" Foreground="#5E776C" Margin="0,4,0,0" FontSize="13"/>
+  </StackPanel>
+  <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+   <Button x:Name="Paste" Content="粘贴截图   Ctrl + V" Background="White" BorderThickness="1" Height="38" Margin="0,0,10,0"/>
+   <Button x:Name="Pick" Content="选择图片" Background="#176651" Foreground="White" Height="38" Padding="21,7"/>
+  </StackPanel>
+ </Grid>
+ <Grid Grid.Row="1">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="0.95*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1.05*"/></Grid.ColumnDefinitions>
+  <Border Background="White" CornerRadius="14" BorderBrush="#DEE8E2" BorderThickness="1" Padding="16,10,16,16">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="Original" Content="原图" FontSize="13" Padding="12,6"/>
+     <Button x:Name="Transcript" Content="识别原文" Background="White" FontSize="13" Padding="12,6" IsEnabled="False"/>
+    </StackPanel>
+    <Button x:Name="Zoom" HorizontalAlignment="Right" Background="Transparent" Content="放大" IsEnabled="False" VerticalAlignment="Center" FontSize="13" Padding="8,5"/>
+    <Grid Grid.Row="1" Margin="0,6,0,0">
+     <Border x:Name="DropArea" CornerRadius="10" Background="#F5F9F6" BorderBrush="#C8DDD2" BorderThickness="1">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+       <Viewbox Width="56" Height="56" Margin="0,0,0,16">
+        <Canvas Width="60" Height="60">
+         <Rectangle Width="60" Height="60" RadiusX="18" RadiusY="18" Fill="#E0F0E7"/>
+         <Rectangle Canvas.Left="13" Canvas.Top="15" Width="34" Height="30" RadiusX="5" RadiusY="5" Stroke="#286F58" StrokeThickness="2.5"/>
+         <Path Stroke="#286F58" StrokeThickness="2.5" StrokeLineJoin="Round" Data="M 14,39 L 24,29 32,37 38,31 46,39"/>
+         <Ellipse Canvas.Left="32" Canvas.Top="21" Width="7" Height="7" Fill="#E6A454"/>
+        </Canvas>
+       </Viewbox>
+       <TextBlock Text="把作业截图拖到这里" FontSize="17" FontWeight="DemiBold" HorizontalAlignment="Center"/>
+       <TextBlock Text="也可以按 Win + Shift + S 截图，再按 Ctrl + V" Margin="0,9,0,0" Foreground="#5E776C" FontSize="13" HorizontalAlignment="Center"/>
+       <TextBlock Text="支持 PNG、JPG、BMP、TIFF 和 GIF" FontSize="12" Margin="0,6,0,0" Foreground="#688177" HorizontalAlignment="Center"/>
+      </StackPanel>
+     </Border>
+     <ScrollViewer x:Name="PicturePanel" Visibility="Collapsed" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" Background="#F5F7F5">
+      <Image x:Name="Picture" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+     </ScrollViewer>
+     <TextBox x:Name="Raw" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Style="{DynamicResource Field}" />
+    </Grid>
+   </Grid>
+  </Border>
+  <Border Grid.Column="2" Background="White" CornerRadius="14" BorderBrush="#DEE8E2" BorderThickness="1" Padding="21,14,21,14">
+   <Grid>
+    <Grid.RowDefinitions>
+     <RowDefinition Height="32"/><RowDefinition Height="35"/><RowDefinition Height="30"/>
+     <RowDefinition Height="36"/><RowDefinition Height="1*"/>
+     <RowDefinition Height="38"/><RowDefinition Height="1.1*"/>
+     <RowDefinition Height="39"/><RowDefinition Height="42"/><RowDefinition Height="28"/>
+    </Grid.RowDefinitions>
+    <TextBlock Text="保存到" Style="{DynamicResource Label}"/>
+    <TextBlock x:Name="LessonDate" Foreground="#4E7062" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+    <Grid Grid.Row="1">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
+     <ComboBox x:Name="Courses" Padding="10,6" DisplayMemberPath="Course" VerticalContentAlignment="Center" Background="#F6FAF7"/>
+     <ComboBox Grid.Column="2" x:Name="Periods" Padding="7,6" VerticalContentAlignment="Center" Background="#F6FAF7"/>
+    </Grid>
+    <TextBlock x:Name="Suggestion" Text="默认使用当前课程和节次" Grid.Row="2" FontSize="12" Foreground="#62786F" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+    <TextBlock Grid.Row="3" Text="课堂笔记" Style="{DynamicResource Label}"/>
+    <Button x:Name="ToNotes" Grid.Row="3" Content="把作业移到笔记" VerticalAlignment="Center" HorizontalAlignment="Right" Background="Transparent" Padding="5,3" FontSize="12"/>
+    <TextBox Grid.Row="4" x:Name="Notes" Tag="识别后可在这里校对" Style="{DynamicResource Field}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+    <TextBlock Grid.Row="5" Text="作业要求" Style="{DynamicResource Label}"/>
+    <Button x:Name="ToTask" Grid.Row="5" Content="把笔记移到作业" VerticalAlignment="Center" HorizontalAlignment="Right" Background="Transparent" Padding="5,3" FontSize="12"/>
+    <TextBox Grid.Row="6" x:Name="Assignment" Tag="有几项作业时，请核对各自的截止时间" Style="{DynamicResource Field}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+    <Grid Grid.Row="7" Grid.RowSpan="2">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="143"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition Height="42"/></Grid.RowDefinitions>
+     <TextBlock Text="截止时间" Style="{DynamicResource Label}"/>
+     <TextBlock Grid.Column="2" Text="到期日" Style="{DynamicResource Label}"/>
+     <TextBox x:Name="Deadline" Grid.Row="1" Tag="按老师的原话填写" Style="{DynamicResource Field}"/>
+     <Border Grid.Row="1" Grid.Column="2" BorderThickness="1" BorderBrush="#DBE4DE" CornerRadius="8" Background="#F9FBFA" Padding="4,0">
+      <DatePicker x:Name="On" SelectedDateFormat="Short" Language="zh-CN" BorderThickness="0" Background="Transparent" VerticalAlignment="Center" FontSize="14"/>
+     </Border>
+    </Grid>
+    <TextBlock Grid.Row="9" x:Name="DueHint" VerticalAlignment="Bottom" Foreground="#62786F" FontSize="12" TextTrimming="CharacterEllipsis"/>
+   </Grid>
+  </Border>
+ </Grid>
+ <Grid Grid.Row="2">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <TextBlock x:Name="Status" Text="请核对课程、作业要求和截止时间，再保存。" VerticalAlignment="Center" Foreground="#426956" FontSize="13" TextWrapping="Wrap" Margin="0,0,12,0"/>
+  <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+   <Button x:Name="Cancel" Content="取消" IsCancel="True" Background="Transparent" Margin="0,0,10,0" Height="38"/>
+   <Button x:Name="Save" Content="保存为新记录" IsEnabled="False" Background="#176651" Foreground="White" Padding="20,7" Height="38"/>
+  </StackPanel>
+ </Grid>
+</Grid>
+</Window>

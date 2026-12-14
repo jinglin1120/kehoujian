@@ -1,0 +1,32 @@
+# Local builds and tests
+/bin/
+/obj/
+/test-clean*/
+/artifacts/
+/.vs/
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+
+# Personal schedules, class records and exports
+课表.json
+记录/
+周报/
+*.json
+!schedule.json
+*.log
+*.bak
+*.tmp
+*.pdf
+*.zip
+*.lnk
+*.bmp
+*.jpg
+*.jpeg
+*.png
+*.env
+.env.*
+Thumbs.db
+Desktop.ini
